@@ -1,0 +1,131 @@
+local Players = game:GetService("Players")
+local DataStoreService = game:GetService("DataStoreService")
+local okStore, store = pcall(function() return DataStoreService:GetDataStore("TycoonEmpresaV1") end)
+if not okStore then store = nil end
+
+Players.PlayerAdded:Connect(function(player)
+	local stats = Instance.new("Folder")
+	stats.Name = "leaderstats"
+	stats.Parent = player
+	for _, name in {"Dinheiro", "ValorEmpresa", "Rebirths"} do
+		local v = Instance.new("IntValue")
+		v.Name = name
+		v.Parent = stats
+	end
+	local ok, data = false, nil
+	if store then ok, data = pcall(function() return store:GetAsync("p_" .. player.UserId) end) end
+	if ok and data then
+		stats.Dinheiro.Value = data.Dinheiro or 0
+		stats.ValorEmpresa.Value = data.ValorEmpresa or 0
+		stats.Rebirths.Value = data.Rebirths or 0
+	end
+end)
+
+Players.PlayerRemoving:Connect(function(player)
+	local stats = player:FindFirstChild("leaderstats")
+	if stats and store then
+		pcall(function()
+			store:SetAsync("p_" .. player.UserId, {
+				Dinheiro = stats.Dinheiro.Value,
+				ValorEmpresa = stats.ValorEmpresa.Value,
+				Rebirths = stats.Rebirths.Value,
+			})
+		end)
+	end
+end)
+
+-- Parte 2: trabalhar no PC e botao de compra
+local Workspace = game:GetService("Workspace")
+local function setupPlot()
+	local pc = Instance.new("Part")
+	pc.Name = "PC_Trabalho"
+	pc.Size = Vector3.new(4, 1, 2)
+	pc.Position = Vector3.new(0, 1, 0)
+	pc.Anchored = true
+	pc.Parent = Workspace
+	local click = Instance.new("ClickDetector")
+	click.Parent = pc
+	click.MouseClick:Connect(function(player)
+		local stats = player:FindFirstChild("leaderstats")
+		if stats then stats.Dinheiro.Value += 10 end
+	end)
+end
+setupPlot()
+
+-- Parte 3: botao de compra (mesa por 100)
+local function botaoCompra(nome, preco, pos, cor, aoComprar)
+	local b = Instance.new("Part")
+	b.Name = "Comprar_" .. nome
+	b.Size = Vector3.new(4, 0.5, 4)
+	b.Position = pos
+	b.Anchored = true
+	b.Color = cor
+	b.Parent = Workspace
+	local gui = Instance.new("SurfaceGui")
+	gui.Face = Enum.NormalId.Top
+	gui.Parent = b
+	local label = Instance.new("TextLabel")
+	label.Size = UDim2.fromScale(1, 1)
+	label.BackgroundTransparency = 1
+	label.Text = nome .. " - $" .. preco
+	label.TextScaled = true
+	label.Parent = gui
+	local comprado = false
+	b.Touched:Connect(function(hit)
+		if comprado then return end
+		local player = Players:GetPlayerFromCharacter(hit.Parent)
+		if not player then return end
+		local stats = player:FindFirstChild("leaderstats")
+		if stats and stats.Dinheiro.Value >= preco then
+			comprado = true
+			stats.Dinheiro.Value -= preco
+			stats.ValorEmpresa.Value += preco
+			b:Destroy()
+			aoComprar(player)
+		end
+	end)
+end
+
+botaoCompra("Mesa", 100, Vector3.new(8, 0.5, 0), Color3.fromRGB(80, 200, 120), function()
+	local mesa = Instance.new("Part")
+	mesa.Name = "Mesa"
+	mesa.Size = Vector3.new(6, 1, 3)
+	mesa.Position = Vector3.new(8, 1, 0)
+	mesa.Anchored = true
+	mesa.Color = Color3.fromRGB(160, 110, 70)
+	mesa.Parent = Workspace
+end)
+
+-- Parte 4: funcionario NPC (+5/s)
+botaoCompra("Funcionario", 250, Vector3.new(16, 0.5, 0), Color3.fromRGB(80, 140, 255), function(player)
+	local npc = Instance.new("Part")
+	npc.Name = "Funcionario"
+	npc.Size = Vector3.new(2, 4, 2)
+	npc.Position = Vector3.new(16, 2, 0)
+	npc.Anchored = true
+	npc.Color = Color3.fromRGB(240, 200, 160)
+	npc.Parent = Workspace
+	task.spawn(function()
+		while npc.Parent do
+			task.wait(1)
+			local stats = player:FindFirstChild("leaderstats")
+			if stats then stats.Dinheiro.Value += 5 end
+		end
+	end)
+end)
+
+-- Parte 5: escritorio (paredes + placa)
+botaoCompra("Escritorio", 600, Vector3.new(24, 0.5, 0), Color3.fromRGB(255, 180, 80), function()
+	for _, spec in {
+		{Vector3.new(24, 4, -8), Vector3.new(20, 8, 1)},
+		{Vector3.new(14, 4, 0), Vector3.new(1, 8, 16)},
+		{Vector3.new(34, 4, 0), Vector3.new(1, 8, 16)},
+	} do
+		local parede = Instance.new("Part")
+		parede.Size = spec[2]
+		parede.Position = spec[1]
+		parede.Anchored = true
+		parede.Color = Color3.fromRGB(235, 235, 235)
+		parede.Parent = Workspace
+	end
+end)
