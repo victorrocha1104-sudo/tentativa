@@ -420,3 +420,17 @@ for _, obj in Workspace:GetDescendants() do
 		end
 	end
 end
+
+-- Pacote grande: texturas em tudo, detalhes, evolucao por compra
+for _, obj in Workspace:GetDescendants() do
+	if obj:IsA("BasePart") and obj.Material == Enum.Material.SmoothPlastic then
+		obj.Material = Enum.Material.Concrete
+	end
+end
+for i = 0, 5 do
+	parte("Pilar", Vector3.new(1.5, 24, 1.5), Vector3.new(-2 + i * 7.2, 12, 2), Color3.fromRGB(70, 76, 84), Enum.Material.Metal)
+	parte("Viga", Vector3.new(44, 1.2, 1.2), Vector3.new(16, 8 + i * 4, 2), Color3.fromRGB(70, 76, 84), Enum.Material.Metal)
+end
+for i = 0, 9 do
+	parte("FaixaRua", Vector3.new(6, 0.15, 0.8), Vector3.new(-40 + i * 12, 0.55, 28), Color3.fromRGB(250, 220, 90), Enum.Material.Neon)
+end
