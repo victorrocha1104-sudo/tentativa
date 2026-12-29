@@ -343,3 +343,23 @@ task.spawn(function()
 		end)
 	end
 end)
+
+-- Identidade: nome da empresa, cores, detalhes
+local nomeEmpresa = "NOVA CORP"
+local placa = parte("NomeEmpresa", Vector3.new(20, 3, 0.5), Vector3.new(16, 25, 2.5), Color3.fromRGB(17, 17, 17))
+local guiNome = Instance.new("SurfaceGui")
+guiNome.Face = Enum.NormalId.Front
+guiNome.Parent = placa
+local textoNome = Instance.new("TextLabel")
+textoNome.Size = UDim2.fromScale(1, 1)
+textoNome.BackgroundTransparency = 1
+textoNome.Text = nomeEmpresa
+textoNome.Font = Enum.Font.GothamBlack
+textoNome.TextScaled = true
+textoNome.TextColor3 = Color3.fromRGB(247, 246, 243)
+textoNome.Parent = guiNome
+for i = -3, 3 do
+	parte("Luminaria", Vector3.new(0.6, 3.5, 0.6), Vector3.new(16 + i * 9, 1.75, 20), Color3.fromRGB(40, 44, 50))
+	local luz = parte("Luz", Vector3.new(1.2, 0.6, 1.2), Vector3.new(16 + i * 9, 3.8, 20), Color3.fromRGB(255, 230, 170), Enum.Material.Neon)
+end
+parte("Fonte", Vector3.new(8, 1, 8), Vector3.new(-8, 0.5, 18), Color3.fromRGB(170, 205, 225), Enum.Material.Glass)
