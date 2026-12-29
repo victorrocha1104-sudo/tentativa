@@ -380,3 +380,16 @@ spawn.Anchored = true
 spawn.Neutral = true
 spawn.Color = Color3.fromRGB(247, 246, 243)
 spawn.Parent = Workspace
+
+-- Pracinha ponto de encontro
+parte("ChafarizBase", Vector3.new(10, 1.2, 10), Vector3.new(16, 0.6, 45), Color3.fromRGB(210, 205, 195))
+parte("ChafarizAgua", Vector3.new(8, 0.5, 8), Vector3.new(16, 1.3, 45), Color3.fromRGB(140, 200, 235), Enum.Material.Glass)
+parte("ChafarizCentro", Vector3.new(1.6, 4, 1.6), Vector3.new(16, 3, 45), Color3.fromRGB(190, 185, 175))
+for i = 0, 7 do
+	local a = i * math.pi / 4
+	local x, z = 16 + math.cos(a) * 16, 45 + math.sin(a) * 11
+	parte("BancoPraca", Vector3.new(5, 0.6, 1.6), Vector3.new(x, 1, z), Color3.fromRGB(150, 110, 75), Enum.Material.Wood)
+	parte("ArvorePracaTronco", Vector3.new(0.8, 4, 0.8), Vector3.new(16 + math.cos(a) * 21, 2, 45 + math.sin(a) * 13), Color3.fromRGB(110, 80, 55), Enum.Material.Wood)
+	local copa = parte("ArvorePracaCopa", Vector3.new(5, 5, 5), Vector3.new(16 + math.cos(a) * 21, 6, 45 + math.sin(a) * 13), Color3.fromRGB(70, 150, 80))
+	copa.Shape = Enum.PartType.Ball
+end
