@@ -176,3 +176,26 @@ for i = 0, 3 do
 	parte("Monitor", Vector3.new(2.4, 1.6, 0.2), Vector3.new(4 + i * 8, 2.8, -6.8), Color3.fromRGB(17, 17, 17))
 end
 parte("PlacaEmpresa", Vector3.new(16, 3, 0.5), Vector3.new(16, 10, -14), Color3.fromRGB(17, 17, 17))
+
+-- Esteira de pacotes: dropper -> coletor -> dinheiro
+local esteira = parte("Esteira", Vector3.new(24, 0.6, 3), Vector3.new(16, 1, 10), Color3.fromRGB(35, 38, 42))
+parte("Coletor", Vector3.new(4, 3, 4), Vector3.new(29, 2, 10), Color3.fromRGB(52, 168, 92))
+task.spawn(function()
+	while true do
+		task.wait(2)
+		local pacote = parte("Pacote", Vector3.new(1.6, 1.6, 1.6), Vector3.new(5, 2.2, 10), Color3.fromRGB(196, 154, 108), Enum.Material.Wood)
+		pacote.Anchored = false
+		local vel = Instance.new("LinearVelocity")
+		vel.VectorVelocity = Vector3.new(6, 0, 0)
+		vel.MaxForce = 10000
+		vel.RelativeTo = Enum.ActuatorRelativeTo.World
+		vel.Parent = pacote
+		task.delay(5, function()
+			if pacote.Parent then pacote:Destroy() end
+			for _, player in Players:GetPlayers() do
+				local stats = player:FindFirstChild("leaderstats")
+				if stats then stats.Dinheiro.Value += 15 end
+			end
+		end)
+	end
+end)
