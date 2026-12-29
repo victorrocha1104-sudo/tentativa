@@ -256,3 +256,17 @@ end)
 botaoCompra("PlantaDecoracao", 150, Vector3.new(-4, 0.5, 6), Color3.fromRGB(90, 160, 90), function()
 	parte("Planta", Vector3.new(2, 3, 2), Vector3.new(-4, 2, 6), Color3.fromRGB(70, 140, 70))
 end)
+
+-- Rank temporada top3 (mural)
+local mural = parte("MuralRank", Vector3.new(18, 8, 0.6), Vector3.new(16, 5, 20), Color3.fromRGB(17, 17, 17))
+local guiMural = Instance.new("SurfaceGui")
+guiMural.Face = Enum.NormalId.Back
+guiMural.Parent = mural
+local textoMural = Instance.new("TextLabel")
+textoMural.Size = UDim2.fromScale(1, 1)
+textoMural.BackgroundTransparency = 1
+textoMural.TextColor3 = Color3.fromRGB(247, 246, 243)
+textoMural.Font = Enum.Font.GothamBold
+textoMural.TextScaled = true
+textoMural.Text = "TEMPORADA 1\nTop 3 ganham item exclusivo"
+textoMural.Parent = guiMural
