@@ -434,3 +434,17 @@ end
 for i = 0, 9 do
 	parte("FaixaRua", Vector3.new(6, 0.15, 0.8), Vector3.new(-40 + i * 12, 0.55, 28), Color3.fromRGB(250, 220, 90), Enum.Material.Neon)
 end
+
+-- Arrisco: cidade viva completa
+for i = 0, 12 do
+	local x = -80 + i * 14
+	parte("PredioVizinho", Vector3.new(10, 18 + (i % 4) * 8, 10), Vector3.new(x, 9 + (i % 4) * 4, -85), Color3.fromRGB(180 + i * 3, 185, 195), Enum.Material.Concrete)
+	for j = 0, 5 do
+		parte("JanelaVizinho", Vector3.new(1.6, 2, 0.3), Vector3.new(x - 3 + (j % 3) * 3, 6 + math.floor(j / 3) * 7 + (i % 3) * 4, -79.8), Color3.fromRGB(255, 230, 160), Enum.Material.Neon)
+	end
+end
+for i = 0, 20 do
+	local copa = parte("ArvoreCidade", Vector3.new(6, 7, 6), Vector3.new(-90 + i * 10, 6, 78), Color3.fromRGB(60, 140, 75), Enum.Material.Grass)
+	copa.Shape = Enum.PartType.Ball
+	parte("TroncoCidade", Vector3.new(1, 5, 1), Vector3.new(-90 + i * 10, 2.5, 78), Color3.fromRGB(110, 80, 55), Enum.Material.Wood)
+end
