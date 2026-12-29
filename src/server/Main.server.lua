@@ -372,3 +372,12 @@ for i = 1, 4 do
 	parte("PlacaPlot" .. i, Vector3.new(12, 2.5, 0.5), Vector3.new(x, 2, -34), Color3.fromRGB(17, 17, 17))
 end
 parte("Praca", Vector3.new(50, 0.5, 30), Vector3.new(16, 0.25, 45), Color3.fromRGB(225, 220, 210))
+
+local spawn = Instance.new("SpawnLocation")
+spawn.Name = "SpawnPraca"
+spawn.Size = Vector3.new(12, 1, 12)
+spawn.Position = Vector3.new(16, 0.8, 45)
+spawn.Anchored = true
+spawn.Neutral = true
+spawn.Color = Color3.fromRGB(247, 246, 243)
+spawn.Parent = Workspace
