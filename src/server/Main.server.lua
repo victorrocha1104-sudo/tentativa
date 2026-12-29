@@ -399,3 +399,24 @@ parte("CaminhoPrincipal", Vector3.new(12, 0.4, 90), Vector3.new(16, 0.2, 10), Co
 parte("CaminhoLateral", Vector3.new(140, 0.4, 10), Vector3.new(16, 0.2, 45), Color3.fromRGB(215, 210, 198))
 local relogio = parte("TorreRelogio", Vector3.new(4, 18, 4), Vector3.new(16, 9, 62), Color3.fromRGB(90, 95, 105))
 parte("RelogioTopo", Vector3.new(6, 6, 6), Vector3.new(16, 21, 62), Color3.fromRGB(247, 246, 243))
+
+-- Texturas/materiais e iluminacao (shader/sombra)
+local Lighting = game:GetService("Lighting")
+Lighting.Technology = Enum.Technology.Future
+Lighting.GlobalShadows = true
+Lighting.ClockTime = 15.5
+Lighting.Brightness = 2.5
+local atmosfera = Instance.new("Atmosphere")
+atmosfera.Density = 0.25
+atmosfera.Color = Color3.fromRGB(210, 225, 240)
+atmosfera.Parent = Lighting
+for _, obj in Workspace:GetDescendants() do
+	if obj:IsA("BasePart") then
+		if obj.Name:find("Gramado") or obj.Name:find("Arvore") then obj.Material = Enum.Material.Grass
+		elseif obj.Name:find("Caminho") or obj.Name:find("Praca") or obj.Name:find("Chafariz") then obj.Material = Enum.Material.Cobblestone
+		elseif obj.Name:find("Janela") or obj.Name:find("Porta") or obj.Name:find("Agua") then obj.Material = Enum.Material.Glass; obj.Transparency = 0.35
+		elseif obj.Name:find("Banco") or obj.Name:find("Mesa") then obj.Material = Enum.Material.WoodPlanks
+		elseif obj.Name:find("Rua") or obj.Name:find("Chao") then obj.Material = Enum.Material.Asphalt
+		end
+	end
+end
