@@ -151,3 +151,28 @@ chao.Anchored = true
 chao.Color = Color3.fromRGB(52, 58, 64)
 chao.Material = Enum.Material.SmoothPlastic
 chao.Parent = Workspace
+
+-- Pacote visual: predio, mesas, arvores, rua
+local function parte(nome, tamanho, pos, cor, material)
+	local p = Instance.new("Part")
+	p.Name = nome
+	p.Size = tamanho
+	p.Position = pos
+	p.Anchored = true
+	p.Color = cor
+	p.Material = material or Enum.Material.SmoothPlastic
+	p.Parent = Workspace
+	return p
+end
+parte("Rua", Vector3.new(70, 0.2, 8), Vector3.new(16, 0.2, 24), Color3.fromRGB(40, 42, 46))
+for i = -3, 3 do parte("Faixa", Vector3.new(4, 0.25, 0.6), Vector3.new(16 + i * 9, 0.25, 24), Color3.fromRGB(247, 246, 243)) end
+for _, x in {-8, 40} do
+	parte("Tronco", Vector3.new(1, 4, 1), Vector3.new(x, 2, 14), Color3.fromRGB(120, 85, 60), Enum.Material.Wood)
+	local copa = parte("Copa", Vector3.new(5, 5, 5), Vector3.new(x, 6, 14), Color3.fromRGB(90, 140, 90))
+	copa.Shape = Enum.PartType.Ball
+end
+for i = 0, 3 do
+	parte("MesaTrabalho", Vector3.new(5, 0.4, 2.5), Vector3.new(4 + i * 8, 1.6, -6), Color3.fromRGB(247, 246, 243))
+	parte("Monitor", Vector3.new(2.4, 1.6, 0.2), Vector3.new(4 + i * 8, 2.8, -6.8), Color3.fromRGB(17, 17, 17))
+end
+parte("PlacaEmpresa", Vector3.new(16, 3, 0.5), Vector3.new(16, 10, -14), Color3.fromRGB(17, 17, 17))
