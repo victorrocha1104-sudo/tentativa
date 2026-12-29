@@ -363,3 +363,12 @@ for i = -3, 3 do
 	local luz = parte("Luz", Vector3.new(1.2, 0.6, 1.2), Vector3.new(16 + i * 9, 3.8, 20), Color3.fromRGB(255, 230, 170), Enum.Material.Neon)
 end
 parte("Fonte", Vector3.new(8, 1, 8), Vector3.new(-8, 0.5, 18), Color3.fromRGB(170, 205, 225), Enum.Material.Glass)
+
+-- Expansao: gramado, plots visitantes
+parte("Gramado", Vector3.new(220, 0.4, 160), Vector3.new(16, -0.1, 10), Color3.fromRGB(92, 168, 92), Enum.Material.Grass)
+for i = 1, 4 do
+	local x = -70 + (i - 1) * 55
+	parte("Plot" .. i, Vector3.new(44, 0.5, 44), Vector3.new(x, 0.25, -55), Color3.fromRGB(235, 232, 225))
+	parte("PlacaPlot" .. i, Vector3.new(12, 2.5, 0.5), Vector3.new(x, 2, -34), Color3.fromRGB(17, 17, 17))
+end
+parte("Praca", Vector3.new(50, 0.5, 30), Vector3.new(16, 0.25, 45), Color3.fromRGB(225, 220, 210))
