@@ -138,3 +138,16 @@ botaoCompra("Rebirth", 5000, Vector3.new(32, 0.5, 8), Color3.fromRGB(180, 80, 25
 		stats.Dinheiro.Value = 0
 	end
 end)
+
+-- Visual: chao, grade e iluminacao
+local Lighting = game:GetService("Lighting")
+Lighting.ClockTime = 14
+Lighting.Brightness = 2
+local chao = Instance.new("Part")
+chao.Name = "ChaoEmpresa"
+chao.Size = Vector3.new(60, 1, 40)
+chao.Position = Vector3.new(16, -0.5, 0)
+chao.Anchored = true
+chao.Color = Color3.fromRGB(52, 58, 64)
+chao.Material = Enum.Material.SmoothPlastic
+chao.Parent = Workspace
