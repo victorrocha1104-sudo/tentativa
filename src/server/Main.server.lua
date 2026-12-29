@@ -199,3 +199,29 @@ task.spawn(function()
 		end)
 	end
 end)
+
+-- Pacote maior: predio, andares, clientes, eventos
+for andar = 0, 2 do
+	local y = 4 + andar * 8
+	parte("ParedeFundo", Vector3.new(44, 8, 1), Vector3.new(16, y, -14), Color3.fromRGB(247, 246, 243))
+	parte("Vidro", Vector3.new(44, 6, 0.4), Vector3.new(16, y, 2), Color3.fromRGB(170, 205, 225), Enum.Material.Glass)
+	parte("Laje", Vector3.new(46, 0.6, 18), Vector3.new(16, y + 4, -6), Color3.fromRGB(52, 58, 64))
+end
+for i = 0, 5 do
+	parte("Cliente", Vector3.new(1.6, 3.6, 1.6), Vector3.new(-4 + i * 7, 2, 18), Color3.fromRGB(90 + i * 20, 120, 180))
+end
+parte("Carro", Vector3.new(7, 2, 3.4), Vector3.new(0, 1.4, 26), Color3.fromRGB(180, 60, 60))
+parte("Carro2", Vector3.new(7, 2, 3.4), Vector3.new(30, 1.4, 22), Color3.fromRGB(60, 90, 180))
+botaoCompra("Andar2", 2000, Vector3.new(8, 0.5, 14), Color3.fromRGB(255, 140, 60), function(player)
+	local stats = player:FindFirstChild("leaderstats")
+	if stats then stats.ValorEmpresa.Value += 2000 end
+end)
+botaoCompra("Marketing", 1200, Vector3.new(20, 0.5, 14), Color3.fromRGB(255, 200, 60), function(player)
+	task.spawn(function()
+		for _ = 1, 30 do
+			task.wait(1)
+			local stats = player:FindFirstChild("leaderstats")
+			if stats then stats.Dinheiro.Value += 25 end
+		end
+	end)
+end)
