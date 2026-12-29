@@ -257,3 +257,23 @@ botaoCompra("PlantaDecoracao", 150, Vector3.new(-4, 0.5, 6), Color3.fromRGB(90, 
 	parte("Planta", Vector3.new(2, 3, 2), Vector3.new(-4, 2, 6), Color3.fromRGB(70, 140, 70))
 end)
 
+
+-- Departamentos e upgrades
+botaoCompra("Vendas", 800, Vector3.new(28, 0.5, 14), Color3.fromRGB(80, 200, 160), function(player)
+	task.spawn(function()
+		while true do
+			task.wait(3)
+			local stats = player:FindFirstChild("leaderstats")
+			if stats then stats.Dinheiro.Value += 20 end
+		end
+	end)
+end)
+botaoCompra("TI", 1500, Vector3.new(36, 0.5, 14), Color3.fromRGB(100, 140, 255), function(player)
+	task.spawn(function()
+		while true do
+			task.wait(3)
+			local stats = player:FindFirstChild("leaderstats")
+			if stats then stats.Dinheiro.Value += 45 end
+		end
+	end)
+end)
