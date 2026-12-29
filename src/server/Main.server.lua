@@ -310,3 +310,36 @@ for _, zona in {
 	label.TextColor3 = Color3.fromRGB(17, 17, 17)
 	label.Parent = gui
 end
+
+-- Modelagem: fachada, porta, janelas, interior
+parte("Porta", Vector3.new(6, 7, 0.5), Vector3.new(16, 3.5, 2.3), Color3.fromRGB(30, 34, 38), Enum.Material.Glass)
+for i = -2, 2 do
+	parte("Janela", Vector3.new(5, 4, 0.3), Vector3.new(16 + i * 8, 12, 2.3), Color3.fromRGB(190, 220, 240), Enum.Material.Glass)
+	parte("Janela2", Vector3.new(5, 4, 0.3), Vector3.new(16 + i * 8, 20, 2.3), Color3.fromRGB(190, 220, 240), Enum.Material.Glass)
+end
+for i = 0, 3 do
+	parte("Cadeira", Vector3.new(2, 2.4, 2), Vector3.new(4 + i * 8, 1.2, -3), Color3.fromRGB(40, 44, 50))
+	parte("Teclado", Vector3.new(2, 0.2, 0.8), Vector3.new(4 + i * 8, 1.9, -5), Color3.fromRGB(220, 220, 220))
+end
+parte("Balcao", Vector3.new(14, 3, 3), Vector3.new(0, 1.5, 14), Color3.fromRGB(247, 246, 243))
+parte("Sofa", Vector3.new(8, 2.4, 3), Vector3.new(-6, 1.2, 8), Color3.fromRGB(90, 110, 140))
+-- Funcionamento: clientes andando e comprando
+task.spawn(function()
+	while true do
+		task.wait(4)
+		local cliente = parte("ClienteAndando", Vector3.new(1.6, 3.6, 1.6), Vector3.new(-12, 2, 18), Color3.fromRGB(230, 180, 120))
+		cliente.Anchored = false
+		local vel = Instance.new("LinearVelocity")
+		vel.VectorVelocity = Vector3.new(4, 0, -2)
+		vel.MaxForce = 10000
+		vel.RelativeTo = Enum.ActuatorRelativeTo.World
+		vel.Parent = cliente
+		task.delay(6, function()
+			if cliente.Parent then cliente:Destroy() end
+			for _, player in Players:GetPlayers() do
+				local stats = player:FindFirstChild("leaderstats")
+				if stats then stats.Dinheiro.Value += 30 end
+			end
+		end)
+	end
+end)
