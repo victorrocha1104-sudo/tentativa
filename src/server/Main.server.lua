@@ -448,3 +448,11 @@ for i = 0, 20 do
 	copa.Shape = Enum.PartType.Ball
 	parte("TroncoCidade", Vector3.new(1, 5, 1), Vector3.new(-90 + i * 10, 2.5, 78), Color3.fromRGB(110, 80, 55), Enum.Material.Wood)
 end
+
+-- Refeito: plots com empresa inicial, predio detalhado
+for i, pos in {Vector3.new(-45, 0, 45), Vector3.new(77, 0, 45), Vector3.new(-45, 0, -15), Vector3.new(77, 0, -15)} do
+	parte("BasePlot" .. i, Vector3.new(30, 1, 30), pos + Vector3.new(0, 0.5, 0), Color3.fromRGB(200, 195, 185), Enum.Material.Concrete)
+	parte("GaragemPlot" .. i, Vector3.new(20, 8, 16), pos + Vector3.new(0, 4, -6), Color3.fromRGB(235, 232, 225), Enum.Material.Brick)
+	parte("TelhadoPlot" .. i, Vector3.new(22, 1, 18), pos + Vector3.new(0, 8.5, -6), Color3.fromRGB(60, 65, 72), Enum.Material.Metal)
+	parte("PortaoPlot" .. i, Vector3.new(12, 6, 0.5), pos + Vector3.new(0, 3, 2), Color3.fromRGB(90, 95, 105), Enum.Material.Metal)
+end
