@@ -393,3 +393,9 @@ for i = 0, 7 do
 	local copa = parte("ArvorePracaCopa", Vector3.new(5, 5, 5), Vector3.new(16 + math.cos(a) * 21, 6, 45 + math.sin(a) * 13), Color3.fromRGB(70, 150, 80))
 	copa.Shape = Enum.PartType.Ball
 end
+
+-- Skill building-maps: caminhos largos, landmarks, zonas distintas
+parte("CaminhoPrincipal", Vector3.new(12, 0.4, 90), Vector3.new(16, 0.2, 10), Color3.fromRGB(215, 210, 198))
+parte("CaminhoLateral", Vector3.new(140, 0.4, 10), Vector3.new(16, 0.2, 45), Color3.fromRGB(215, 210, 198))
+local relogio = parte("TorreRelogio", Vector3.new(4, 18, 4), Vector3.new(16, 9, 62), Color3.fromRGB(90, 95, 105))
+parte("RelogioTopo", Vector3.new(6, 6, 6), Vector3.new(16, 21, 62), Color3.fromRGB(247, 246, 243))
