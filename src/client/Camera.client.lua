@@ -29,7 +29,8 @@ UserInputService.InputChanged:Connect(function(input)
 		local atual = Vector2.new(input.Position.X, input.Position.Y)
 		local delta = atual - ultimo
 		ultimo = atual
-		if UserInputService:IsKeyDown(Enum.KeyCode.LeftShift) then giro += delta.X * 0.01 else centro -= Vector3.new(delta.X * 0.1, 0, delta.Y * 0.1) end
+		if UserInputService:IsKeyDown(Enum.KeyCode.LeftShift) then giro += delta.X * 0.01; angulo = math.clamp(angulo + delta.Y * 0.005, math.rad(20), math.rad(80)) else centro -= Vector3.new(delta.X * 0.1, 0, delta.Y * 0.1) end
+		centro = Vector3.new(centro.X, math.max(centro.Y, 0), centro.Z)
 	end
 end)
 RunService.RenderStepped:Connect(function()
