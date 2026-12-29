@@ -248,3 +248,11 @@ task.spawn(function()
 		end
 	end
 end)
+
+-- Loja cosmética (sem pay to win) + temporada
+botaoCompra("TemaEscuro", 300, Vector3.new(-4, 0.5, 14), Color3.fromRGB(30, 30, 30), function()
+	chao.Color = Color3.fromRGB(28, 30, 34)
+end)
+botaoCompra("PlantaDecoracao", 150, Vector3.new(-4, 0.5, 6), Color3.fromRGB(90, 160, 90), function()
+	parte("Planta", Vector3.new(2, 3, 2), Vector3.new(-4, 2, 6), Color3.fromRGB(70, 140, 70))
+end)
