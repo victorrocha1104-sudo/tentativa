@@ -277,3 +277,16 @@ botaoCompra("TI", 1500, Vector3.new(36, 0.5, 14), Color3.fromRGB(100, 140, 255),
 		end
 	end)
 end)
+
+-- Progressao visual por valor da empresa
+task.spawn(function()
+	while true do
+		task.wait(5)
+		for _, player in Players:GetPlayers() do
+			local stats = player:FindFirstChild("leaderstats")
+			if stats and stats.ValorEmpresa.Value >= 3000 and not Workspace:FindFirstChild("LogoTopo") then
+				parte("LogoTopo", Vector3.new(10, 4, 0.6), Vector3.new(16, 28, -6), Color3.fromRGB(17, 17, 17))
+			end
+		end
+	end
+end)
