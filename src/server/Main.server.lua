@@ -290,3 +290,23 @@ task.spawn(function()
 		end
 	end
 end)
+
+-- Organizacao: zonas nomeadas no chao
+for _, zona in {
+	{"RECEPCAO", Vector3.new(-2, 0.35, 16)},
+	{"PRODUCAO", Vector3.new(16, 0.35, 10)},
+	{"ESCRITORIO", Vector3.new(16, 0.35, -6)},
+} do
+	local placa = parte("Zona_" .. zona[1], Vector3.new(10, 0.2, 2), zona[2], Color3.fromRGB(247, 246, 243))
+	local gui = Instance.new("SurfaceGui")
+	gui.Face = Enum.NormalId.Top
+	gui.Parent = placa
+	local label = Instance.new("TextLabel")
+	label.Size = UDim2.fromScale(1, 1)
+	label.BackgroundTransparency = 1
+	label.Text = zona[1]
+	label.Font = Enum.Font.GothamBold
+	label.TextScaled = true
+	label.TextColor3 = Color3.fromRGB(17, 17, 17)
+	label.Parent = gui
+end
