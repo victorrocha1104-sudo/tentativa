@@ -225,3 +225,26 @@ botaoCompra("Marketing", 1200, Vector3.new(20, 0.5, 14), Color3.fromRGB(255, 200
 		end
 	end)
 end)
+
+-- Sistemas: missoes, rank temporada, eventos aleatorios
+local missoes = {
+	{nome = "Primeira venda", meta = 500, premio = 200},
+	{nome = "Empresa crescendo", meta = 2000, premio = 800},
+	{nome = "Corporacao", meta = 10000, premio = 4000},
+}
+task.spawn(function()
+	while true do
+		task.wait(60)
+		for _, player in Players:GetPlayers() do
+			local stats = player:FindFirstChild("leaderstats")
+			if stats then
+				for _, m in missoes do
+					if stats.ValorEmpresa.Value >= m.meta and not player:GetAttribute("Missao_" .. m.nome) then
+						player:SetAttribute("Missao_" .. m.nome, true)
+						stats.Dinheiro.Value += m.premio
+					end
+				end
+			end
+		end
+	end
+end)
