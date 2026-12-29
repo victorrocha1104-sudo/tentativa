@@ -129,3 +129,12 @@ botaoCompra("Escritorio", 600, Vector3.new(24, 0.5, 0), Color3.fromRGB(255, 180,
 		parede.Parent = Workspace
 	end
 end)
+
+-- Parte 6: HUD dinheiro + rebirth + rank
+botaoCompra("Rebirth", 5000, Vector3.new(32, 0.5, 8), Color3.fromRGB(180, 80, 255), function(player)
+	local stats = player:FindFirstChild("leaderstats")
+	if stats then
+		stats.Rebirths.Value += 1
+		stats.Dinheiro.Value = 0
+	end
+end)
